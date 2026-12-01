@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BOG Watch · gocaving.ai</title>
-<meta name="description" content="A recurring call on the National Speleological Society Board of Governors, read from the public record. Not affiliated with the NSS.">
+<meta name="description" content="Questions for the National Speleological Society Board of Governors, read from the public record, a questionnaire for cavers, and recordings of the BOG Watch calls. Not affiliated with the NSS.">
 <meta property="og:title" content="BOG Watch">
-<meta property="og:description" content="A recurring call on the National Speleological Society Board of Governors, read from the public record. Not affiliated with the NSS.">
+<meta property="og:description" content="Questions for the National Speleological Society Board of Governors, read from the public record, a questionnaire for cavers, and recordings of the BOG Watch calls. Not affiliated with the NSS.">
 <meta property="og:image" content="https://gocaving.ai/bogwatch/bogwatch-hero.jpg">
 <meta property="og:url" content="https://gocaving.ai/bogwatch/">
 <meta property="og:type" content="website">
@@ -31,11 +31,9 @@
   header.top{display:flex; flex-wrap:wrap; gap:.6rem 1rem; align-items:baseline;
     padding-block:1.6rem 1.1rem; border-bottom:1px solid var(--border)}
   header.top a.home{color:var(--accent); text-decoration:none; font-weight:600}
-  header.top a.home:hover{text-decoration:underline}
+  header.top a.home:hover, header.top a.crumb:hover{text-decoration:underline}
+  header.top a.crumb{color:var(--accent); text-decoration:none; font-size:.95rem}
   header.top span.sec{color:var(--mid); font-size:.95rem}
-  header.top a.hdrlink{margin-left:auto; color:var(--accent); text-decoration:none;
-    font-weight:500; font-size:.95rem; white-space:nowrap}
-  header.top a.hdrlink:hover{text-decoration:underline}
   .hero{display:block; width:100%; height:auto; margin:1.6rem 0 0;
     border:1px solid var(--border); border-radius:4px; background:var(--card)}
   .vh{position:absolute; width:1px; height:1px; padding:0; margin:-1px;
@@ -56,71 +54,84 @@
   .kicker{font-size:.72rem; letter-spacing:.13em; text-transform:uppercase;
     color:var(--mid); font-weight:600; margin:0 0 .5rem}
 
-  /* current activity */
-  .now{list-style:none; margin:1.3rem 0 0; padding:0; border-top:1px solid var(--border)}
-  .now li{padding:1rem 0; border-bottom:1px solid var(--border)}
-  .now h3{font-size:1.02rem; font-weight:600; margin:0 0 .3rem}
-  .now p{margin:0 0 .35rem; color:var(--mid); font-size:.96rem; max-width:44rem}
-  .now .src{font-size:.78rem; color:var(--mid); margin:0}
+  /* question categories */
+  .cats{display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); margin-top:1.3rem}
+  .catcard{background:var(--card); border:1px solid var(--border); border-top:3px solid var(--accent);
+    border-radius:4px; padding:1.05rem 1.1rem; display:flex; flex-direction:column}
+  .catcard h3{font-size:1.25rem; font-weight:600; letter-spacing:-.01em; margin:0}
+  .catcard h3 a{text-decoration:none}
+  .catcard h3 a:hover{text-decoration:underline}
+  .catcard .cn{font-size:.8rem; font-weight:600; color:var(--mid); margin:.1rem 0 .5rem}
+  .catcard .ct{font-size:.9rem; color:var(--mid); margin:0 0 .7rem}
+  .catcard ul{list-style:none; margin:0 0 .8rem; padding:0; border-top:1px solid var(--border)}
+  .catcard li{font-size:.92rem; padding:.5rem 0; border-bottom:1px solid var(--border)}
+  .catcard li a{font-weight:600; font-size:.82rem; text-decoration:none; margin-right:.25rem}
+  .catcard .call{margin:auto 0 0; font-size:.92rem; font-weight:500}
+  .allq{margin-top:1.1rem; font-weight:500}
 
-  /* next call */
-  .next{max-width:100%; background:var(--card); border:1px solid var(--border); border-left:3px solid var(--accent);
-    border-radius:4px; padding:1.3rem 1.4rem; margin-top:1.3rem}
-  .next .when{font-size:1.15rem; font-weight:600; margin:0 0 .15rem}
-  .next .tz{font-size:.88rem; color:var(--mid); margin:0 0 .8rem}
-  .next h3{font-size:1.05rem; font-weight:600; margin:0 0 .35rem}
-  .next p.topic{margin:0 0 .9rem; color:var(--mid); font-size:.96rem}
-  .next p.join{margin:0; font-size:.92rem; color:var(--mid)}
-  .join-grid{margin:0; display:grid; gap:.35rem .9rem; grid-template-columns:auto 1fr;
-    font-size:.93rem; align-items:baseline}
-  .join-grid dt{color:var(--mid)}
-  .join-grid dd{margin:0; font-variant-numeric:tabular-nums; min-width:0; overflow-wrap:anywhere}
+  /* questionnaire, calls, notify */
+  .panel{background:var(--card); border:1px solid var(--border); border-left:3px solid var(--accent);
+    border-radius:4px; padding:1.2rem 1.3rem; margin-top:1.2rem}
+  .panel p{max-width:40rem}
+  .status{display:flex; flex-wrap:wrap; gap:.3rem .5rem; list-style:none; margin:0 0 1rem; padding:0; font-size:.88rem}
+  .status li{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:.1rem .6rem; color:var(--mid)}
+  .status li:first-child{color:var(--accent-ink); border-color:var(--accent); font-weight:600}
   .joinbtn{display:inline-block; background:var(--accent); color:var(--card);
-    text-decoration:none; font-weight:500; padding:.6rem 1.15rem; border-radius:4px; margin-bottom:.9rem}
+    text-decoration:none; font-weight:500; padding:.6rem 1.15rem; border-radius:4px}
   .joinbtn:hover{background:var(--accent-ink); color:var(--card)}
-  .tapnums{margin:.8rem 0 0; font-size:.86rem; color:var(--mid); line-height:1.7}
-  .tapnums code{background:var(--surface-deep); padding:.05rem .3rem; border-radius:2px; overflow-wrap:anywhere}
-
-  /* archive */
-  .later{background:var(--card); border:1px solid var(--border); border-radius:4px;
-    padding:1rem 1.2rem; margin-top:.9rem; max-width:100%}
-  .later .when{font-size:1.02rem; font-weight:600; margin:0 0 .1rem}
-  .later .tz{font-size:.84rem; color:var(--mid); margin:0 0 .7rem}
-  .laterhead{font-size:1.02rem; font-weight:600; margin:2rem 0 0}
-  .newtime{margin:.9rem 0 0; font-size:.88rem; color:var(--mid)}
-  .newtime strong{color:var(--ink); font-weight:600}
-  .notify{display:flex; flex-wrap:wrap; gap:.7rem 1.2rem; align-items:center;
-    background:var(--card); border:1px solid var(--border); border-left:3px solid var(--accent);
-    border-radius:4px; padding:1rem 1.2rem; margin-top:1.4rem}
+  .latest{margin:1rem 0 0; padding-top:.9rem; border-top:1px solid var(--border); font-size:.95rem; color:var(--mid)}
+  .latest strong{color:var(--ink); font-weight:600}
+  .more{display:grid; gap:.7rem; grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr)); margin-top:1rem}
+  .more a{display:block; background:var(--card); border:1px solid var(--border); border-radius:4px;
+    padding:.75rem .9rem; text-decoration:none}
+  .more a:hover{border-color:var(--accent)}
+  .more strong{display:block; font-weight:600}
+  .more span{display:block; color:var(--mid); font-size:.85rem; margin-top:.1rem}
+  .notify{display:flex; flex-wrap:wrap; gap:.7rem 1.2rem; align-items:center}
   .notify p{margin:0; font-size:.96rem; color:var(--mid); flex:1 1 18rem; min-width:0}
   .notify p strong{color:var(--ink); font-weight:600}
-  .past{list-style:none; margin:1.3rem 0 0; padding:0; border-top:1px solid var(--border)}
-  .past li{display:flex; flex-wrap:wrap; gap:.2rem 1.1rem; align-items:baseline;
-    padding:.95rem 0; border-bottom:1px solid var(--border)}
-  .past .date{font-weight:600; min-width:9.5rem; font-variant-numeric:tabular-nums}
-  .past .title{flex:1 1 16rem; min-width:0}
-  .past .title a{font-weight:500}
-  .past .desc{display:block; color:var(--mid); font-size:.9rem; margin-top:.15rem}
-  .upcoming{color:var(--mid); font-size:.92rem; margin-top:1.1rem}
   footer{margin-top:3.6rem; padding-top:1.1rem; border-top:1px solid var(--border);
     color:var(--mid); font-size:.88rem}
   section[id]{scroll-margin-top:1.2rem}
   :focus-visible{outline:2px solid var(--accent); outline-offset:2px}
-  .topq{list-style:none; margin:1.1rem 0 0; padding:0; border-top:1px solid var(--border)}
-  .topq li{padding:.8rem 0; border-bottom:1px solid var(--border)}
-  .topq .t{font-weight:600; font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; color:var(--mid); margin:0 0 .2rem}
-  .topq p{margin:0; max-width:44rem}
-  .topq a.more{font-size:.88rem; white-space:nowrap}
-  .allq{margin-top:1rem; font-weight:500}
 </style>
 </head>
 <body>
+<!-- bwnav:start -->
+<style>
+  html{scroll-padding-top:3.6rem}
+  .bwnav{position:sticky; top:0; z-index:50; background:rgba(220,224,217,.95); border-bottom:1px solid #C9CFC6;
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+    font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.3}
+  .bwnav-in{max-width:54rem; margin:0 auto; padding:.55rem 1.5rem; display:flex; align-items:center; gap:1.15rem;
+    overflow-x:auto; white-space:nowrap; scrollbar-width:none}
+  .bwnav-in::-webkit-scrollbar{display:none}
+  .bwnav a{color:#1F5A72; text-decoration:none; font-size:.93rem; font-weight:500; padding:.25rem 0}
+  .bwnav a:hover{color:#164457; text-decoration:underline; text-underline-offset:3px}
+  .bwnav a.brand{color:#1C231E; font-weight:600; margin-right:auto}
+  .bwnav a[aria-current="page"]{color:#1C231E; box-shadow:inset 0 -2px 0 #1F5A72}
+  .bwnav a.cta{background:#1F5A72; color:#E9ECE5; padding:.3rem .75rem; border-radius:4px}
+  .bwnav a.cta:hover{background:#164457; color:#E9ECE5; text-decoration:none}
+  .bwnav a.cta[aria-current="page"]{box-shadow:none; background:#164457}
+  .bwnav a:focus-visible{outline:2px solid #1F5A72; outline-offset:2px}
+  @media (max-width:560px){ .bwnav-in{gap:.85rem; padding-inline:1rem} .bwnav a{font-size:.86rem} .bwnav a.cta{padding:.25rem .55rem} }
+  @media (max-width:430px){ .bwnav-in{gap:.6rem; padding-inline:.7rem} .bwnav a{font-size:.8rem} .bwnav a.cta{padding:.22rem .45rem} }
+</style>
+<nav class="bwnav" aria-label="BOG Watch">
+<div class="bwnav-in">
+  <a class="brand" href="/bogwatch/" aria-current="page">BOG Watch</a>
+  <a href="/bogwatch/questions/">Questions</a>
+  <a href="/bogwatch/questionnaire/">Questionnaire</a>
+  <a href="/bogwatch/calls/">Calls</a>
+  <a class="cta" href="/bogwatch/notify/">Get notified</a>
+</div>
+</nav>
+<!-- bwnav:end -->
 <div class="wrap">
 
 <header class="top">
   <a class="home" href="/">gocaving.ai</a>
   <span class="sec">BOG Watch</span>
-  <a class="hdrlink" href="/bogwatch/notify/">Get notified</a>
 </header>
 
 <img class="hero" src="bogwatch-hero.jpg" width="1407" height="768"
@@ -128,246 +139,82 @@
 
 <h1 class="vh">BOG Watch</h1>
 <p class="eyebrow">Public records · facts, sources and questions</p>
-<p class="lede prose">A recurring call on the National Speleological Society Board of
-Governors, read from the public record — what it contains, what it does not, and the
-questions that follow.</p>
-<p class="prose">Every document discussed on these calls was retrieved from a public web
-address, with no login, no account and no cookies. Each has a source address, a SHA-256
-fingerprint and a retrieval time on file.</p>
+<p class="lede prose">The National Speleological Society Board of Governors, read from the
+public record: what it contains, what it does not, and the questions that follow.</p>
+<p class="prose">Every document used here was retrieved from a public web address, with no
+login, no account and no cookies. Each has a source address, a SHA-256 fingerprint and a
+retrieval time on file.</p>
 
 <p class="disclaimer"><strong>Not affiliated with the NSS.</strong> Only facts, sources
 and questions. The record speaks for itself. Convened by Aaron Bird, NSS Fellow,
 NSS&nbsp;#27029.</p>
 
-<div class="notify">
-  <p><strong>Want a reminder?</strong> Join a short list and hear before each call, and when
-  something new goes up. Your address is never shown or shared.</p>
-  <a class="joinbtn" href="/bogwatch/notify/">Get notified</a>
-</div>
-
 <!-- questions:start -->
 <section id="questions">
   <p class="kicker">For the Board of Governors</p>
-  <h2>Eight questions for the Board</h2>
-  <p class="prose">Each rests on the public record. The full list of 94, with sources for every one, is on the <a href="/bogwatch/questions/">questions page</a>.</p>
-  <ol class="topq">
-    <li><p class="t">1. Article III</p><p>The Board Manual since July 2024 says the Board appoints an “Executive Director”; the Constitution the Society still publishes says “officers”. Article VIII requires a two-thirds member ballot to amend the Constitution. When was that ballot held, and where is the result? <a class="more" href="/bogwatch/questions/#q1">Sources</a></p></li>
-    <li><p class="t">2. Form 990 answers</p><p>Why do the Form 990s answer No to having members, to a conflict-of-interest policy, to changes in governing documents and to documenting meetings, when the Society's own Manual, minutes and roll calls say otherwise? Who prepares the answers, and will the Board review the return before it is filed? <a class="more" href="/bogwatch/questions/#q2">Sources</a></p></li>
-    <li><p class="t">3. FY2022</p><p>Where is the Form 990 for the year ending March 2022? It is in no IRS source. <a class="more" href="/bogwatch/questions/#q3">Sources</a></p></li>
-    <li><p class="t">4. Audit</p><p>Act 15-510 requires an annual CPA review approved by the Board. The last report in the public record is for FY2008-09. Will the FY2025-26 audit now under way be published, and when? <a class="more" href="/bogwatch/questions/#q4">Sources</a></p></li>
-    <li><p class="t">5. Board preparation</p><p>What are directors doing to prepare themselves to manage an Executive Director and lead a nonprofit, and how will members know? <a class="more" href="/bogwatch/questions/#q5">Sources</a></p></li>
-    <li><p class="t">6. The search</p><p>Did The Moran Company's one-year replacement guarantee apply to the first search, and what does the $55,000 approved on 14 September pay for? <a class="more" href="/bogwatch/questions/#q6">Sources</a></p></li>
-    <li><p class="t">7. Evaluation</p><p>How will the next Executive Director be evaluated, by whom, and on what measures? None is in the Bylaws. <a class="more" href="/bogwatch/questions/#q7">Sources</a></p></li>
-    <li><p class="t">8. Control of the accounts</p><p>Why do nine fiscal Acts now name a Secretary-Treasurer, an office the Bylaws do not contain? Who reviews the person who now holds both that role and the interim Executive Director role? <a class="more" href="/bogwatch/questions/#q8">Sources</a></p></li>
-  </ol>
+  <h2>94 questions for the Board</h2>
+  <p class="prose">Each rests on the public record and links its sources. 91 were sent to the Board for its
+  14 December Town Hall. They fall into three groups.</p>
+  <div class="cats">
+    <div class="catcard"><h3><a href="/bogwatch/questions/#compliance">Compliance</a></h3><p class="cn">31 questions</p><p class="ct">Following an outside rule, such as the IRS or the law, or the Society's own written rules: the Constitution, Bylaws and Acts.</p><ul><li><a href="/bogwatch/questions/#q1">Q1</a> Article III was reworded in 2024. When was the member ballot the Constitution requires?</li><li><a href="/bogwatch/questions/#q2">Q2</a> Why do the Form 990s answer No to having members, a conflict-of-interest policy and documenting meetings?</li><li><a href="/bogwatch/questions/#q3">Q3</a> Where is the Form 990 for the year ending March 2022?</li></ul><p class="call"><a href="/bogwatch/questions/#compliance">All 31 Compliance questions →</a></p></div>
+    <div class="catcard"><h3><a href="/bogwatch/questions/#financials">Financials</a></h3><p class="cn">33 questions</p><p class="ct">Money, accounts, audits and assets, and what the returns report in figures.</p><ul><li><a href="/bogwatch/questions/#q4">Q4</a> The last audit report in the public record is for FY2008-09. Will the FY2025-26 audit be published?</li><li><a href="/bogwatch/questions/#q36">Q36</a> One person is Secretary-Treasurer, interim Executive Director and keeper of the books. Who checks that work?</li><li><a href="/bogwatch/questions/#q93">Q93</a> How much of the Society's money is restricted by donors, and to what purposes?</li></ul><p class="call"><a href="/bogwatch/questions/#financials">All 33 Financials questions →</a></p></div>
+    <div class="catcard"><h3><a href="/bogwatch/questions/#governance">Governance</a></h3><p class="cn">30 questions</p><p class="ct">How the Board decides, chooses people and oversees.</p><ul><li><a href="/bogwatch/questions/#q5">Q5</a> What are directors doing to prepare themselves to lead a nonprofit?</li><li><a href="/bogwatch/questions/#q7">Q7</a> How will the next Executive Director be evaluated, by whom, and on what measures?</li><li><a href="/bogwatch/questions/#q81">Q81</a> When money is decided in closed session, are the amount and the vote recorded?</li></ul><p class="call"><a href="/bogwatch/questions/#governance">All 30 Governance questions →</a></p></div>
+  </div>
   <p class="allq"><a href="/bogwatch/questions/">All 94 questions, each with sources →</a></p>
 </section>
 <!-- questions:end -->
 
-
-<section id="now">
-  <p class="kicker">Where things stand · 27 October 2026</p>
-  <h2>What they're up to now</h2>
-  <ul class="now">
-    <li>
-      <h3>17 October: both conflict-of-interest motions failed, and $15,659 for employment legal counsel</h3>
-      <p>Draft minutes of the 17 October meeting were posted on 26 October. The motion to adopt the Conflict of Interest Policy, and the motion to add “the Secretary-Treasurer, all Executive Staff” to Act 03-445, both failed by “UNANIMOUS DISAPPROVAL” on a show of hands; every director present voted against each, including the directors who made and seconded them. No reason is recorded, and Act 03-445 is unchanged. The closed session ran from 10:22 AM to 3:28 PM. On return the Board ratified “authorization of $15,659.00 for employment legal counsel fees” and, with no amount stated, “authorization of funds for expenses related to ongoing legal matters”. No election of a Chair for 2027 is reported; under the Bylaws one is due before the end of the year. The minutes call the meeting a Special Meeting, in Boise; the agenda called it the 264th Meeting, virtual. The minutes are marked DRAFT 2.</p>
-      <p class="src">Source: <a href="https://caves.org/wp-content/uploads/2026/10/Minutes-Draft-10.17.26.pdf">draft minutes of 17 Oct 2026</a>, items 6.1, 6.2, 7 and 8; Bylaws V.D.1; questions <a href="/bogwatch/questions/#q16">Q16</a> and <a href="/bogwatch/questions/#q68">Q68</a>–<a href="/bogwatch/questions/#q69">Q69</a>.</p>
-    </li>
-    <li>
-      <h3>The Board now lists twelve directors</h3>
-      <p>The 17 October agenda's roll call named thirteen directors, including Jim Minie, who was present on 14 September. The minutes of 17 October list twelve, and the Society's Board page now shows twelve, without him. No posted document records a resignation, removal, vacancy or appointment. The Bylaws say the Board “must appoint” an interim director when a vacancy develops.</p>
-      <p class="src">Source: <a href="https://caves.org/wp-content/uploads/2026/09/1017-BoG-Agenda.pdf">agenda of 17 Oct</a>, <a href="https://caves.org/wp-content/uploads/2026/10/Minutes-Draft-10.17.26.pdf">minutes of 17 Oct</a>, <a href="https://caves.org/wp-content/uploads/2026/10/Minutes-Final-Draft-9.14.26.pdf">minutes of 14 Sep (final)</a>, <a href="https://caves.org/org/nss-board/">NSS Board page</a>, 27 Oct 2026; Bylaws V.B.3.a.</p>
-    </li>
-    <li>
-      <h3>A member Town Hall is set for Monday 14 December</h3>
-      <p>Announced 23 October: a Town Hall at 8:00 PM Eastern, by Zoom, “to answer member questions and gather input on the future of the Society”, preceded at 7:00 PM by a Special Meeting of the Board whose purpose is not yet stated. Questions can be submitted in advance, anonymously if wished, by <strong>1 December</strong>. The Board says submitted questions will be published in their original wording, with a recording of the meeting, in the Business Documents section; a post-event survey will follow. The 7 October announcement said the Town Hall would help inform the Executive Director search; applications for that close on 6 November.</p>
-      <p class="src">Source: <a href="https://caves.org/event/special-meeting-town-hall-of-the-nss-board-of-governors/">caves.org event page</a>; NSS Facebook post, 23 Oct 2026; questions <a href="/bogwatch/questions/#q5">Q5</a> and <a href="/bogwatch/questions/#q6">Q6</a>.</p>
-    </li>
-    <li>
-      <h3>Article III was reworded without a member vote on the public record</h3>
-      <p>The Constitution's Article III changed from “appoint officers for the Society” to “appoint Executive Director for the Society” in the Board Manual of 1 July 2024. Article VIII requires a two-thirds member ballot; none appears in the public record. The Society now publishes both wordings.</p>
-      <p class="src">Source: <a href="/bogwatch/2026-10-01/">Call of 1 October 2026</a>; questions <a href="/bogwatch/questions/#q1">Q1</a> and <a href="/bogwatch/questions/#q9">Q9</a>.</p>
-    </li>
-    <li>
-      <h3>Ten final minutes posted two days before the Board meeting</h3>
-      <p>On 15 October the Society posted final minutes for every 2026 meeting through July, and three from 2025. Six of the eight 2026 meetings were first posted more than 30 days after the meeting, against the Board's own 30-day rule; the longest wait was 126 days. The 14 September minutes were posted as final on 22 October.</p>
-      <p class="src">Source: caves.org files dated 15 Oct 2026; Board Manual Appendix J; question <a href="/bogwatch/questions/#q56">Q56</a>.</p>
-    </li>
-    <li>
-      <h3>A second Executive Director search is open</h3>
-      <p>On 14 September the Board approved $55,000 “for recruiting costs to source a new Executive”. The posting is by The Moran Company, which ran the first search and publishes a one-year replacement guarantee. Applications close 6 November 2026. A member Town Hall is set for 14 December, after that deadline.</p>
-      <p class="src">Source: <a href="https://caves.org/wp-content/uploads/2026/09/2026.09.14_NSS-BoG-Special-Meeting-Minutes.pdf">minutes of 14 Sep 2026</a>, <a href="https://morancompany.com/ed-national-speleological-society/">the posting</a>; questions <a href="/bogwatch/questions/#q6">Q6</a> and <a href="/bogwatch/questions/#q42">Q42</a>.</p>
-    </li>
-    <li>
-      <h3>An audit is under way; none has been published since 2009</h3>
-      <p>The Secretary-Treasurer and Interim Executive Director reports that the FY2025-26 audit should be completed this fall. The last audit report in the public record is for FY2008-09, although an Act has required an annual audit or review since 1993.</p>
-      <p class="src">Source: <a href="https://caves.org/wp-content/uploads/2026/09/S-T-and-Interim-ED-Report-9.17.2026.pdf">S-T and Interim ED report, 17 Sep 2026</a>; <a href="/bogwatch/infographic/p03-audit-history/">audit history</a>; question <a href="/bogwatch/questions/#q4">Q4</a>.</p>
-    </li>
-    <li>
-      <h3>The Conflict of Interest Policy: posted the day before the vote, then rejected</h3>
-      <p>The policy the Board voted on at its 264th meeting (Saturday 17 October) appeared on caves.org on 16 October. Every page carries the footer “06052026”: a 5 June 2026 document, written while the previous Executive Director was still in office, and the file name says “Updated 10_16_2026”. The Certificate of Adoption is already filled in as “approved and adopted … on October 17, 2026”, for signature by the Chair and by the Secretary-Treasurer. The policy says it is the IRS model policy, adapted “to allow the NSS to assess director independence in order to answer questions on Form 990”; the last three Form 990s answered No to having one. Under it, a conflict exists “only if the Chair of the Board and/or the Executive Director decides”; the same two people receive disclosures and monitor compliance. The Interim Executive Director is the Secretary-Treasurer. On 17 October the motion to adopt it failed unanimously; the Society still has no written conflict-of-interest policy beyond Act 03-445.</p>
-      <p class="src">Source: <a href="https://caves.org/wp-content/uploads/2026/10/Minutes-Draft-10.17.26.pdf">minutes of 17 Oct 2026</a>, item 6.1; <a href="https://caves.org/wp-content/uploads/2026/09/Conflict-of-Interest-Policy-for-The-National-Speleological-Society-Updated-10_16_2026.docx.pdf">Conflict of Interest Policy, posted 16 Oct 2026</a>; <a href="https://caves.org/wp-content/uploads/2026/09/1017-BoG-Agenda-1.pdf">agenda, 17 Oct 2026</a>; questions <a href="/bogwatch/questions/#q8">Q8</a>, <a href="/bogwatch/questions/#q16">Q16</a> and <a href="/bogwatch/questions/#q68">Q68</a>–<a href="/bogwatch/questions/#q69">Q69</a>.</p>
-    </li>
-    <li>
-      <h3>The 17 October agenda: two motions, and a closed session that grew overnight</h3>
-      <p>The agenda, first posted on 19 September, listed two items of new business: adopt the Conflict of Interest Policy, and add “the Secretary-Treasurer, all Executive Staff (present and future)” to Act 03-445, which the agenda calls a Bylaw. Unfinished business: none. Nothing on Article III, the FY2022 return, the audit, or how the next Executive Director will be evaluated. A second copy of the agenda was uploaded the night before the meeting; the only change is a new closed-session item, “7.2 Legal expense approvals”. Both copies are labelled V 1.0. The draft minutes record the item as ratification of legal fees (above).</p>
-      <p class="src">Source: <a href="https://caves.org/wp-content/uploads/2026/09/1017-BoG-Agenda.pdf">agenda as posted 19 Sep</a>, <a href="https://caves.org/wp-content/uploads/2026/09/1017-BoG-Agenda-1.pdf">agenda as re-posted 16 Oct</a>; questions <a href="/bogwatch/questions/#q13">Q13</a> and <a href="/bogwatch/questions/#q16">Q16</a>.</p>
-    </li>
-  </ul>
-</section>
-
-<section id="panels">
-  <p class="kicker">The record in one picture</p>
-  <h2>Panels and issue pages</h2>
-  <p class="prose">What the Society's published documents and its IRS filings show, set out panel
-  by panel. Each panel has its own page with the explanation and a link to every source, and each
-  issue has a page saying which rule or statement the record is not consistent with.</p>
-  <ul class="past">
-    <li>
-      <span class="date">Start here</span>
-      <span class="title">
-        <a href="/bogwatch/infographic/">The public record, in one picture</a>
-        <span class="desc">Ten panels in reading order: Article III, the
-        numbers, audits, the missing FY2022 return, the Form 990 answers, the issues register,
-        and more.</span>
-      </span>
-    </li>
-    <li>
-      <span class="date">Panel</span>
-      <span class="title">
-        <a href="/bogwatch/infographic/p03-audit-history/">Audit history, 2005–2026</a>
-        <span class="desc">The last audit report in the public record is for FY2008-09.</span>
-      </span>
-    </li>
-    <li>
-      <span class="date">Issue</span>
-      <span class="title">
-        <a href="/bogwatch/issues/m4/">No audit or review report, although an Act has required one every year</a>
-        <span class="desc">Which Act, whether it is in force, and how it has changed since 1993.</span>
-      </span>
-    </li>
-  </ul>
-</section>
-
-<section id="videos">
-  <p class="kicker">Watch</p>
-  <h2>Videos</h2>
-  <p class="prose">Interviews and call recordings, collected in one place.</p>
-  <ul class="past">
-    <li>
-      <span class="date">7 Oct 2026</span>
-      <span class="title">
-        <a href="/bogwatch/videos/#jean-devries">Jean DeVries, in her own voice</a>
-        <span class="desc">Recording Secretary at every Board meeting from 2010 to 2018, then a
-        Director: what the job involved, how prepared Board members were, and what she thinks
-        the Board needs now. About 16 minutes, reviewed and approved by Jean.</span>
-      </span>
-    </li>
-    <li>
-      <span class="date">All videos</span>
-      <span class="title">
-        <a href="/bogwatch/videos/">Interviews and call recordings</a>
-        <span class="desc">Every BOG Watch video on one page, newest first.</span>
-      </span>
-    </li>
-  </ul>
-</section>
-
-<section id="history">
-  <p class="kicker">History</p>
-  <h2>Historical caving information in the public record</h2>
-  <p class="prose">Accounts of the Society's online channels, built from public records only: NSS Board
-  documents, the Internet Archive's capture index, archived front pages and domain registries. No forum post,
-  member profile or reader comment was read.</p>
-  <ul class="past">
-    <li>
-      <span class="date">2005–2026</span>
-      <span class="title">
-        <a href="/bogwatch/history/#cavechat">CaveChat, the NSS discussion forum</a>
-        <span class="desc">Founded 2005, retired on paper in 2021 with a promise to archive it, online until
-        March 2025, its domain moved in September 2026. Slides and a written account.</span>
-      </span>
-    </li>
-    <li>
-      <span class="date">2011–2026</span>
-      <span class="title">
-        <a href="/bogwatch/history/#cavingnews">Caving News, the NSS's media partner</a>
-        <span class="desc">1,831 articles in five years, an MOU with the Society in 2012, rescinded in 2023;
-        dead 2021–2025, restored in 2025. Slides, a written account, and eleven articles year by year.</span>
-      </span>
-    </li>
-    <li>
-      <span class="date">All</span>
-      <span class="title">
-        <a href="/bogwatch/history/">History page</a>
-        <span class="desc">Everything above on one page, with the method and the credits.</span>
-      </span>
-    </li>
-  </ul>
+<section id="questionnaire">
+  <p class="kicker">Questionnaire for cavers</p>
+  <h2>What do cavers want from the organizations that represent them?</h2>
+  <div class="panel">
+    <ul class="status" aria-label="Status">
+      <li>Open now</li>
+      <li>Until at least 15 January 2027</li>
+      <li>About 7 minutes</li>
+      <li>Results after it closes</li>
+    </ul>
+    <p>An anonymous questionnaire for cavers, and people who support caves, about what the
+    organizations that represent cavers should do and how they should be run. In English;
+    responses are welcome from anywhere. Results will be presented on an open BOG Watch call.</p>
+    <p>It is a separate project from the questions above: it names no organization, and it is
+    not run by, or affiliated with, any caving organization.</p>
+    <a class="joinbtn" href="/bogwatch/questionnaire/">Read about it and take part</a>
+  </div>
 </section>
 
 <section id="calls">
-  <p class="kicker">Upcoming calls</p>
+  <p class="kicker">Calls</p>
   <h2>Next call: to be announced</h2>
-  <p class="prose">The next call is planned for mid-January 2027, to look at the results of the
-  <a href="/bogwatch/questionnaire/">questionnaire</a>. The date and Zoom link will be posted here.
-  <a href="/bogwatch/notify/">Get notified</a> to hear when it is set.</p>
-  <p class="source" style="font-size:.8rem;color:var(--mid);margin-top:.9rem">
-  Public records only, same three ground rules.</p>
+  <div class="panel">
+    <p>The next call is planned for mid-January 2027, to look at the results of the
+    questionnaire. The date and Zoom link will be posted here;
+    <a href="/bogwatch/notify/">get notified</a> to hear when it is set.</p>
+    <p class="latest"><strong>Latest:</strong> 12 November 2026,
+    <a href="/bogwatch/2026-11-12/">What is asked of a director?</a></p>
+    <p style="margin:0;font-weight:500"><a href="/bogwatch/calls/">All five calls, with summaries →</a></p>
+  </div>
 </section>
 
-<section id="archive">
-  <p class="kicker">Archive</p>
-  <h2>Previous calls</h2>
-  <ul class="past">
-    <li>
-      <span class="date">12 Nov 2026</span>
-      <span class="title">
-        <a href="/bogwatch/2026-11-12/">What is asked of a director?</a>
-        <span class="desc">What the public record says the Board's job is, set beside how twelve
-        comparable nonprofits choose and prepare their directors, and practical ways to build board
-        knowledge and skill; then a first look at the questionnaire for cavers. Recording of the
-        presentations, slides, corrections and a summary on the page.</span>
-      </span>
-    </li>
-    <li>
-      <span class="date">22 Oct 2026</span>
-      <span class="title">
-        <a href="/bogwatch/2026-10-22/">Are they working on the right stuff?</a>
-        <span class="desc">What the Board put on its agendas in 2026, set beside what the people
-        on the call think should be on them — and the questionnaire that follows. Slides and a
-        written summary on the page; no recording.</span>
-      </span>
-    </li>
-    <li>
-      <span class="date">8 Oct 2026</span>
-      <span class="title">
-        <a href="/bogwatch/2026-10-08/">The Constitution question, and NSS Financials</a>
-        <span class="desc">The Article III question taken further, and what the public financial
-        record shows: assets and revenue, the audits, the missing FY2022 return, the Form 990
-        filings, who keeps the books and who was in office. Recording and slides on the page.</span>
-      </span>
-    </li>
-    <li>
-      <span class="date">1 Oct 2026</span>
-      <span class="title">
-        <a href="/bogwatch/2026-10-01/">What the rulebook says</a>
-        <span class="desc">NSS Acts, Bylaws and Board Manuals: how the Board's rules are written,
-        changed and published — and a question about whether members voted on the 2024 change to
-        Article III of the Constitution. Recording, slides and corrections on the page.</span>
-      </span>
-    </li>
-    <li>
-      <span class="date">24 Sep 2026</span>
-      <span class="title">
-        <a href="/bogwatch/2026-09-24/">What the minutes say</a>
-        <span class="desc">Thirty years of Board of Governors records, 1996–2026: what is
-        posted, how long it takes to appear, and what the Society's own rules require.
-        Recording and slides on the page.</span>
-      </span>
-    </li>
-  </ul>
+<section id="record">
+  <p class="kicker">More from the record</p>
+  <h2>Panels, issues, videos and history</h2>
+  <div class="more">
+    <a href="/bogwatch/infographic/"><strong>Panels</strong><span>The public record in ten panels, each with its sources.</span></a>
+    <a href="/bogwatch/infographic/p08-issues-register/"><strong>Issues register</strong><span>Where public records are not consistent with each other.</span></a>
+    <a href="/bogwatch/videos/"><strong>Videos</strong><span>Interviews and call recordings, newest first.</span></a>
+    <a href="/bogwatch/history/"><strong>History</strong><span>CaveChat and Caving News, from the public record.</span></a>
+  </div>
+</section>
+
+<section id="notify">
+  <p class="kicker">Stay in touch</p>
+  <h2>Get notified</h2>
+  <div class="panel notify">
+    <p><strong>Want a reminder?</strong> Join a short list and hear before each call, and when
+    something new goes up. Your address is never shown or shared.</p>
+    <a class="joinbtn" href="/bogwatch/notify/">Get notified</a>
+  </div>
 </section>
 
 <footer>

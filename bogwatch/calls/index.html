@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calls · BOG Watch · gocaving.ai</title>
+<meta name="description" content="Every BOG Watch call on the NSS Board of Governors, with a short summary of each. Recordings, slides and corrections are on each call's page.">
+<meta property="og:title" content="BOG Watch calls">
+<meta property="og:description" content="Every BOG Watch call on the NSS Board of Governors, with a short summary of each.">
+<meta property="og:image" content="https://gocaving.ai/bogwatch/bogwatch-hero.jpg">
+<meta property="og:url" content="https://gocaving.ai/bogwatch/calls/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --surface:#DCE0D9; --surface-deep:#CDD3CB; --card:#E9ECE5; --border:#C9CFC6;
+    --ink:#1C231E; --mid:#5A6455; --accent:#1F5A72; --accent-ink:#164457;
+    --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--surface); color:var(--ink);
+    font-family:var(--sans); font-weight:400; line-height:1.55; -webkit-font-smoothing:antialiased}
+  body::before{content:""; position:fixed; inset:0; pointer-events:none; opacity:.5;
+    background-image:linear-gradient(var(--surface-deep) 1px,transparent 1px),
+      linear-gradient(90deg,var(--surface-deep) 1px,transparent 1px); background-size:28px 28px}
+  .wrap{position:relative; max-width:54rem; margin:0 auto; padding-inline:1.5rem; padding-block:0 4rem}
+  .prose{max-width:38rem}
+  header.top{display:flex; flex-wrap:wrap; gap:.6rem 1rem; align-items:baseline;
+    padding-block:1.6rem 1.1rem; border-bottom:1px solid var(--border)}
+  header.top a.home{color:var(--accent); text-decoration:none; font-weight:600}
+  header.top a.home:hover, header.top a.crumb:hover{text-decoration:underline}
+  header.top a.crumb{color:var(--accent); text-decoration:none; font-size:.95rem}
+  header.top span.sec{color:var(--mid); font-size:.95rem}
+  .hero{display:block; width:100%; height:auto; margin:1.6rem 0 0;
+    border:1px solid var(--border); border-radius:4px; background:var(--card)}
+  .vh{position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+  .eyebrow{font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--mid); font-weight:600; margin:2.6rem 0 .9rem}
+  h1{font-size:clamp(2.2rem,7vw,3.1rem); font-weight:600; letter-spacing:-.03em;
+    line-height:1.03; margin:0 0 .8rem; text-wrap:balance}
+  p.lede{font-size:1.12rem; margin:0 0 1rem}
+  p{margin:0 0 1rem}
+  a{color:var(--accent); text-decoration-thickness:1px; text-underline-offset:3px}
+  a:hover{color:var(--accent-ink)}
+  .disclaimer{border-left:3px solid var(--accent); background:var(--card);
+    padding:.85rem 1.1rem; margin:1.6rem 0 0; max-width:38rem; font-size:.95rem; color:var(--mid)}
+  .disclaimer strong{color:var(--ink); font-weight:600}
+  section{margin-top:3.4rem}
+  h2{font-size:1.5rem; font-weight:600; letter-spacing:-.02em; margin:0 0 .5rem; text-wrap:balance}
+  .kicker{font-size:.72rem; letter-spacing:.13em; text-transform:uppercase;
+    color:var(--mid); font-weight:600; margin:0 0 .5rem}
+
+  /* question categories */
+  .cats{display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); margin-top:1.3rem}
+  .catcard{background:var(--card); border:1px solid var(--border); border-top:3px solid var(--accent);
+    border-radius:4px; padding:1.05rem 1.1rem; display:flex; flex-direction:column}
+  .catcard h3{font-size:1.25rem; font-weight:600; letter-spacing:-.01em; margin:0}
+  .catcard h3 a{text-decoration:none}
+  .catcard h3 a:hover{text-decoration:underline}
+  .catcard .cn{font-size:.8rem; font-weight:600; color:var(--mid); margin:.1rem 0 .5rem}
+  .catcard .ct{font-size:.9rem; color:var(--mid); margin:0 0 .7rem}
+  .catcard ul{list-style:none; margin:0 0 .8rem; padding:0; border-top:1px solid var(--border)}
+  .catcard li{font-size:.92rem; padding:.5rem 0; border-bottom:1px solid var(--border)}
+  .catcard li a{font-weight:600; font-size:.82rem; text-decoration:none; margin-right:.25rem}
+  .catcard .call{margin:auto 0 0; font-size:.92rem; font-weight:500}
+  .allq{margin-top:1.1rem; font-weight:500}
+
+  /* questionnaire, calls, notify */
+  .panel{background:var(--card); border:1px solid var(--border); border-left:3px solid var(--accent);
+    border-radius:4px; padding:1.2rem 1.3rem; margin-top:1.2rem}
+  .panel p{max-width:40rem}
+  .status{display:flex; flex-wrap:wrap; gap:.3rem .5rem; list-style:none; margin:0 0 1rem; padding:0; font-size:.88rem}
+  .status li{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:.1rem .6rem; color:var(--mid)}
+  .status li:first-child{color:var(--accent-ink); border-color:var(--accent); font-weight:600}
+  .joinbtn{display:inline-block; background:var(--accent); color:var(--card);
+    text-decoration:none; font-weight:500; padding:.6rem 1.15rem; border-radius:4px}
+  .joinbtn:hover{background:var(--accent-ink); color:var(--card)}
+  .latest{margin:1rem 0 0; padding-top:.9rem; border-top:1px solid var(--border); font-size:.95rem; color:var(--mid)}
+  .latest strong{color:var(--ink); font-weight:600}
+  .more{display:grid; gap:.7rem; grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr)); margin-top:1rem}
+  .more a{display:block; background:var(--card); border:1px solid var(--border); border-radius:4px;
+    padding:.75rem .9rem; text-decoration:none}
+  .more a:hover{border-color:var(--accent)}
+  .more strong{display:block; font-weight:600}
+  .more span{display:block; color:var(--mid); font-size:.85rem; margin-top:.1rem}
+  .notify{display:flex; flex-wrap:wrap; gap:.7rem 1.2rem; align-items:center}
+  .notify p{margin:0; font-size:.96rem; color:var(--mid); flex:1 1 18rem; min-width:0}
+  .notify p strong{color:var(--ink); font-weight:600}
+  footer{margin-top:3.6rem; padding-top:1.1rem; border-top:1px solid var(--border);
+    color:var(--mid); font-size:.88rem}
+  section[id]{scroll-margin-top:1.2rem}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+  .clist{list-style:none; margin:1.8rem 0 0; padding:0; border-top:1px solid var(--border)}
+  .clist > li{padding:1.3rem 0; border-bottom:1px solid var(--border)}
+  .cdate{font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; font-weight:600; color:var(--mid); margin:0 0 .2rem}
+  .clist h2{font-size:1.3rem; margin:0 0 .4rem}
+  .clist h2 a{text-decoration:none}
+  .clist h2 a:hover{text-decoration:underline}
+  .clist p{max-width:42rem; margin:0 0 .6rem}
+  .has{display:flex; flex-wrap:wrap; gap:.3rem .45rem; list-style:none; margin:0; padding:0; font-size:.82rem}
+  .has li{background:var(--card); border:1px solid var(--border); border-radius:12px; padding:.05rem .55rem; color:var(--mid)}
+</style>
+</head>
+<body>
+<!-- bwnav:start -->
+<style>
+  html{scroll-padding-top:3.6rem}
+  .bwnav{position:sticky; top:0; z-index:50; background:rgba(220,224,217,.95); border-bottom:1px solid #C9CFC6;
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+    font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.3}
+  .bwnav-in{max-width:54rem; margin:0 auto; padding:.55rem 1.5rem; display:flex; align-items:center; gap:1.15rem;
+    overflow-x:auto; white-space:nowrap; scrollbar-width:none}
+  .bwnav-in::-webkit-scrollbar{display:none}
+  .bwnav a{color:#1F5A72; text-decoration:none; font-size:.93rem; font-weight:500; padding:.25rem 0}
+  .bwnav a:hover{color:#164457; text-decoration:underline; text-underline-offset:3px}
+  .bwnav a.brand{color:#1C231E; font-weight:600; margin-right:auto}
+  .bwnav a[aria-current="page"]{color:#1C231E; box-shadow:inset 0 -2px 0 #1F5A72}
+  .bwnav a.cta{background:#1F5A72; color:#E9ECE5; padding:.3rem .75rem; border-radius:4px}
+  .bwnav a.cta:hover{background:#164457; color:#E9ECE5; text-decoration:none}
+  .bwnav a.cta[aria-current="page"]{box-shadow:none; background:#164457}
+  .bwnav a:focus-visible{outline:2px solid #1F5A72; outline-offset:2px}
+  @media (max-width:560px){ .bwnav-in{gap:.85rem; padding-inline:1rem} .bwnav a{font-size:.86rem} .bwnav a.cta{padding:.25rem .55rem} }
+  @media (max-width:430px){ .bwnav-in{gap:.6rem; padding-inline:.7rem} .bwnav a{font-size:.8rem} .bwnav a.cta{padding:.22rem .45rem} }
+</style>
+<nav class="bwnav" aria-label="BOG Watch">
+<div class="bwnav-in">
+  <a class="brand" href="/bogwatch/">BOG Watch</a>
+  <a href="/bogwatch/questions/">Questions</a>
+  <a href="/bogwatch/questionnaire/">Questionnaire</a>
+  <a href="/bogwatch/calls/" aria-current="page">Calls</a>
+  <a class="cta" href="/bogwatch/notify/">Get notified</a>
+</div>
+</nav>
+<!-- bwnav:end -->
+<div class="wrap">
+
+<header class="top">
+  <a class="home" href="/">gocaving.ai</a>
+  <a class="crumb" href="/bogwatch/">BOG Watch</a>
+  <span class="sec">Calls</span>
+</header>
+
+<p class="eyebrow">BOG Watch · Calls · Public records only</p>
+<h1>The calls</h1>
+<p class="lede prose">Open calls on the National Speleological Society Board of Governors, read from the
+public record. Each call has its own page with the recording where there is one, the slides,
+any corrections, and the sources.</p>
+
+<div class="panel">
+  <p style="margin:0 0 .3rem"><strong>Next call: to be announced.</strong></p>
+  <p style="margin:0">Planned for mid-January 2027, to look at the results of the
+  <a href="/bogwatch/questionnaire/">questionnaire</a>. <a href="/bogwatch/notify/">Get notified</a>
+  to hear when the date is set.</p>
+</div>
+
+<ul class="clist">
+  <li>
+    <p class="cdate">12 November 2026</p>
+    <h2><a href="/bogwatch/2026-11-12/">What is asked of a director?</a></h2>
+    <p>What the public record says the Board's job is, set beside how twelve comparable nonprofits choose and prepare their directors, and practical ways to build board knowledge and skill. The second part introduced the questionnaire for cavers.</p>
+    <ul class="has"><li>Recording of the presentations</li><li>Two slide decks</li><li>Corrections</li><li>Discussion summary</li></ul>
+  </li>
+  <li>
+    <p class="cdate">22 October 2026</p>
+    <h2><a href="/bogwatch/2026-10-22/">Are they working on the right stuff?</a></h2>
+    <p>What the Board put on its agendas in 2026, set beside what the people on the call think should be on them, and what they said the Board has done well. This call led to the questionnaire.</p>
+    <ul class="has"><li>Slides</li><li>Written summary</li><li>No recording</li></ul>
+  </li>
+  <li>
+    <p class="cdate">8 October 2026</p>
+    <h2><a href="/bogwatch/2026-10-08/">The Constitution question, and NSS Financials</a></h2>
+    <p>The Article III question taken further, and what the public financial record shows: assets and revenue, the audits, the missing FY2022 return, the Form 990 filings, who keeps the books and who was in office.</p>
+    <ul class="has"><li>Recording</li><li>Slides</li></ul>
+  </li>
+  <li>
+    <p class="cdate">1 October 2026</p>
+    <h2><a href="/bogwatch/2026-10-01/">What the rulebook says</a></h2>
+    <p>NSS Acts, Bylaws and Board Manuals: how the Board's rules are written, changed and published, including the 2024 restructuring that reduced about 963 Acts to 135, and the question of whether members voted on the 2024 change to Article III of the Constitution.</p>
+    <ul class="has"><li>Recording</li><li>Slides</li><li>Corrections</li></ul>
+  </li>
+  <li>
+    <p class="cdate">24 September 2026</p>
+    <h2><a href="/bogwatch/2026-09-24/">What the minutes say</a></h2>
+    <p>Thirty years of Board of Governors records, 1996–2026: what is posted, how long it takes to appear, and what the Society's own rules require.</p>
+    <ul class="has"><li>Recording</li><li>Slides</li></ul>
+  </li>
+</ul>
+
+<p style="margin-top:1.6rem">All recordings are also on the <a href="/bogwatch/videos/">videos page</a>.</p>
+
+<footer>
+  BOG Watch · gocaving.ai &nbsp;·&nbsp; Public records only &nbsp;·&nbsp;
+  Not affiliated with the National Speleological Society.
+</footer>
+
+</div>
+</body>
+</html>
